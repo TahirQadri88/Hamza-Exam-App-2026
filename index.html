@@ -721,87 +721,97 @@
                 document.getElementById('syllabus-list').innerHTML = html;
             },
 
-            // --- STRICT PRINT GENERATION ---
+            // --- PROGRESS REPORT PRINT ---
             renderPrintLayout() {
-                const p1 = `
-                <div class="a5-page">
-                    <div class="text-center mb-3 border-b-2 border-black pb-2">
-                        <h1 class="text-[14px] font-black uppercase tracking-widest text-black m-0">${STUDENT.school}</h1>
-                        <p class="text-[8.5px] font-bold uppercase tracking-widest mt-0.5 text-black m-0">Annual Examination 2026 • ${STUDENT.year}</p>
+                let totalComp = 0;
+                for (let key in this.progress) { if (this.progress[key]) totalComp++; }
+                const totalPct = this.totalTasks === 0 ? 0 : Math.round((totalComp / this.totalTasks) * 100);
+
+                const colorMap = {
+                    'bg-blue-500':'#3b82f6','bg-rose-500':'#f43f5e',
+                    'bg-emerald-500':'#10b981','bg-amber-500':'#f59e0b',
+                    'bg-teal-500':'#14b8a6','bg-indigo-500':'#6366f1','bg-violet-500':'#8b5cf6'
+                };
+
+                const subjects = SYLLABUS.map(sub => {
+                    let tot = 0, comp = 0;
+                    sub.items.forEach(item => item.c.forEach(col => {
+                        tot++;
+                        if (this.progress[item.id + '-' + col]) comp++;
+                    }));
+                    return { title: sub.title, pct: tot ? Math.round(comp/tot*100) : 0,
+                             color: colorMap[sub.color] || '#3b82f6', comp, tot };
+                });
+
+                const circ = 251.3;
+                const dash = ((totalPct / 100) * circ).toFixed(1);
+                const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+
+                const page = `
+                <div class="a5-page" style="font-family:'Plus Jakarta Sans',sans-serif;">
+
+                    <!-- HEADER -->
+                    <div style="text-align:center;padding-bottom:7px;border-bottom:2px solid #0f172a;margin-bottom:9px;">
+                        <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#0f172a;">${STUDENT.school}</div>
+                        <div style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#64748b;margin-top:2px;">Annual Examination ${STUDENT.year} &nbsp;•&nbsp; Revision Progress Report</div>
                     </div>
-                    <div class="border-2 border-black p-2.5 mb-3 flex justify-between items-center rounded-sm">
+
+                    <!-- STUDENT CARD -->
+                    <div style="border:1.5px solid #0f172a;border-radius:6px;padding:7px 10px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;">
                         <div>
-                            <p class="text-[7.5px] uppercase font-black tracking-widest mb-0.5 text-gray-600">Student Profile</p>
-                            <h2 class="text-xs font-black uppercase m-0">${STUDENT.name}</h2><p class="text-[8.5px] font-bold m-0">s/o ${STUDENT.father}</p>
+                            <div style="font-size:6px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:2px;">Student</div>
+                            <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#0f172a;">${STUDENT.name}</div>
+                            <div style="font-size:7.5px;font-weight:600;color:#475569;margin-top:1px;">s/o ${STUDENT.father}</div>
                         </div>
-                        <div class="text-right border-l-2 border-black pl-3">
-                            <p class="text-[10px] font-black uppercase m-0">Grade ${STUDENT.grade}</p><p class="text-[8.5px] font-bold mt-0.5 m-0">ID: ${STUDENT.id}</p>
+                        <div style="text-align:right;border-left:1.5px solid #e2e8f0;padding-left:10px;">
+                            <div style="font-size:8.5px;font-weight:900;text-transform:uppercase;color:#0f172a;">Grade ${STUDENT.grade}</div>
+                            <div style="font-size:7.5px;font-weight:700;color:#475569;margin-top:2px;">ID: ${STUDENT.id}</div>
                         </div>
                     </div>
-                    <div class="phead mt-1">1. Oral & Practical Exams (07:55 AM)</div>
-                    <table class="ptable mt-1">
-                        <thead><tr><th style="width:22%">Date</th><th style="width:25%">Subject</th><th>Syllabus / Focus</th></tr></thead>
-                        <tbody>
-                            ${EXAMS.slice(0,4).map(e => `<tr><td class="font-bold">${e.d}</td><td class="uppercase font-bold">${e.s}</td><td class="font-medium">${e.t}</td></tr>`).join('')}
-                            <tr class="no-b"><td class="font-bold pt-1.5 border-t border-black">05 Jun</td><td colspan="2" class="font-bold pt-1.5 border-t border-black">STUDY LEAVE (OFF) — Prep for Math</td></tr>
-                        </tbody>
-                    </table>
-                    <div class="phead mt-3">2. Written Exams (07:55 AM - 10:55 AM)</div>
-                    <table class="ptable mt-1 border-b-2 border-black">
-                        <thead><tr><th style="width:22%">Date</th><th style="width:40%">Subject</th><th>Exam Type</th></tr></thead>
-                        <tbody>
-                            ${EXAMS.slice(4).map((e,i) => `<tr class="${i===6?'no-b':''}"><td>${e.d}</td><td class="uppercase font-black tracking-wider">${e.s}</td><td class="font-medium">Written</td></tr>`).join('')}
-                        </tbody>
-                    </table>
-                    <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 1 / 4</span></div>
+
+                    <!-- OVERALL PROGRESS -->
+                    <div style="display:flex;align-items:center;gap:14px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:10px 14px;margin-bottom:12px;">
+                        <div style="flex-shrink:0;position:relative;width:76px;height:76px;">
+                            <svg viewBox="0 0 100 100" width="76" height="76" style="transform:rotate(-90deg);">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="13"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#3b82f6" stroke-width="13"
+                                    stroke-dasharray="${dash} ${circ}" stroke-linecap="round"
+                                    style="-webkit-print-color-adjust:exact;print-color-adjust:exact;"/>
+                            </svg>
+                            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+                                <span style="font-size:17px;font-weight:900;color:#0f172a;line-height:1;">${totalPct}%</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="font-size:6.5px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:#94a3b8;margin-bottom:3px;">Overall Revision</div>
+                            <div style="font-size:20px;font-weight:900;color:#0f172a;line-height:1.1;">Complete</div>
+                            <div style="font-size:8px;font-weight:700;color:#64748b;margin-top:4px;">${totalComp} of ${this.totalTasks} tasks done</div>
+                        </div>
+                    </div>
+
+                    <!-- SUBJECT BARS -->
+                    <div>
+                        <div style="font-size:6.5px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:#94a3b8;margin-bottom:7px;padding-bottom:4px;border-bottom:1px solid #e2e8f0;">Subject Breakdown</div>
+                        <div style="display:flex;flex-direction:column;gap:7px;">
+                            ${subjects.map(s => `
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <div style="width:72px;flex-shrink:0;font-size:7.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.title}</div>
+                                <div style="flex-grow:1;height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden;">
+                                    <div style="height:100%;width:${s.pct}%;background:${s.color};border-radius:99px;-webkit-print-color-adjust:exact;print-color-adjust:exact;"></div>
+                                </div>
+                                <div style="width:30px;text-align:right;flex-shrink:0;font-size:8px;font-weight:900;color:${s.pct===100?'#10b981':'#475569'};">${s.pct}%</div>
+                                <div style="width:32px;text-align:right;flex-shrink:0;font-size:6.5px;font-weight:600;color:#94a3b8;">${s.comp}/${s.tot}</div>
+                            </div>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pfoot">
+                        <span>${STUDENT.name} — ID: ${STUDENT.id}</span>
+                        <span>Generated: ${today}</span>
+                    </div>
                 </div>`;
 
-                const generateTable = (sub) => `
-                    <div class="mb-2">
-                        <h3 class="font-black text-[9px] uppercase border-b-2 border-black mb-1 pb-0.5 flex justify-between items-end">
-                            <span>${sub.title}</span>
-                            ${sub.rtl ? `<span dir="rtl" style="font-family: 'Noto Nastaliq Urdu', serif; font-weight: normal; font-size: 8px;">${sub.sub}</span>` : ''}
-                        </h3>
-                        <table class="ptable">
-                            <thead><tr><th>Topic / Chapter</th><th style="width:30%">Info/Pages</th>${sub.cols.map(c=>`<th style="width:8%;text-align:center">${c.l}</th>`).join('')}</tr></thead>
-                            <tbody>
-                                ${sub.items.map((it, idx) => `<tr class="${idx===sub.items.length-1?'no-b':''}">
-                                    <td class="font-bold">
-                                        ${sub.rtl ? `<div dir="rtl" style="font-family: 'Noto Nastaliq Urdu', serif; font-size: 9px; line-height: 1.6; text-align: right; padding-right: 2px;">${it.t}</div>` : `${it.t}`}
-                                    </td>
-                                    <td class="font-medium">${it.i}</td>
-                                    ${sub.cols.map(c => {
-                                        const key = it.id + '-' + c.id;
-                                        const chk = this.progress[key] ? '<div class="pchk-fill"></div>' : '';
-                                        return `<td style="text-align:center">${it.c.includes(c.id) ? `<div id="pbox-${key}" class="pchk">${chk}</div>` : '<span class="text-gray-400 font-bold">-</span>'}</td>`;
-                                    }).join('')}
-                                </tr>`).join('')}
-                            </tbody>
-                        </table>
-                        <div class="text-[7px] font-bold mt-1 text-gray-700 bg-gray-100 p-1 border border-gray-300 rounded-sm italic ${sub.rtl ? 'text-right' : ''}" ${sub.rtl ? 'dir="rtl" style="font-family: \'Noto Nastaliq Urdu\', serif; font-size: 8px; line-height: 1.5;"' : ''}>
-                            ${sub.rtl ? '' : 'Note: '}${sub.note}
-                        </div>
-                    </div>`;
-
-                const p2 = `<div class="a5-page"><div class="phead">3. Master Syllabus Tracker</div><p class="text-[7.5px] font-bold mb-2.5 italic">Note: Tick the box once fully practiced.</p>
-                    ${generateTable(SYLLABUS[0])}<div class="h-2"></div>${generateTable(SYLLABUS[1])}
-                    <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 2 / 4</span></div></div>`;
-
-                const p3 = `<div class="a5-page">${generateTable(SYLLABUS[2])}<div class="h-2"></div>${generateTable(SYLLABUS[3])}<div class="h-2"></div>${generateTable(SYLLABUS[4])}
-                    <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 3 / 4</span></div></div>`;
-
-                const p4 = `<div class="a5-page">${generateTable(SYLLABUS[5])}<div class="h-2"></div>${generateTable(SYLLABUS[6])}
-                    <div class="mt-4"><div class="phead">4. Routine & Rules</div>
-                    <div class="border-2 border-black p-2 mt-1 rounded-sm">
-                    <ul class="text-[8px] font-bold space-y-1 m-0 pl-0 list-none leading-tight">
-                        ${ROUTINE.map(r=>`<li><span class="w-16 inline-block font-black">${r.t}:</span> ${r.d}</li>`).join('')}
-                    </ul></div>
-                    <ul class="list-disc pl-3.5 mt-2.5 text-[8px] font-bold space-y-0.5 leading-tight">
-                        <li><span class="font-black">LATE-COMERS:</span> Will receive ZERO extra time.</li><li><span class="font-black">STATIONERY:</span> No exchange allowed.</li><li><span class="font-black">CLEARANCE:</span> May 2026 fee dues must be cleared.</li>
-                    </ul></div>
-                    <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 4 / 4</span></div></div>`;
-
-                document.getElementById('print-container').innerHTML = p1 + p2 + p3 + p4;
+                document.getElementById('print-container').innerHTML = page;
             }
         };
 
