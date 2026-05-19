@@ -465,6 +465,10 @@
 
             init() {
                 this.calculateTotal();
+                try {
+                    const saved = localStorage.getItem('hamza_progress');
+                    if (saved) this.progress = JSON.parse(saved);
+                } catch(e) {}
                 this.renderExams();
                 this.renderSyllabus();
                 this.renderPrintLayout();
@@ -537,6 +541,7 @@
 
             toggleCheck(id) {
                 this.progress[id] = !this.progress[id];
+                try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e) {}
                 this.updateStats();
 
                 const btn = document.getElementById('btn-' + id);
@@ -666,6 +671,7 @@
                 r.onload = (e) => {
                     try {
                         this.progress = JSON.parse(e.target.result);
+                        try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e2) {}
                         this.renderSyllabus();
                         this.renderPrintLayout();
                         this.updateStats();
