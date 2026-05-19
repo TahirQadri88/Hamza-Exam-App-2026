@@ -459,6 +459,27 @@
                 SYLLABUS.forEach(sub => sub.items.forEach(item => this.totalTasks += item.c.length));
             },
 
+            goToSubject(subId) {
+                this.switchTab('syllabus');
+                setTimeout(() => {
+                    SYLLABUS.forEach(s => {
+                        const c = document.getElementById('content-' + s.id);
+                        const ch = document.getElementById('chev-' + s.id);
+                        if (c && s.id !== subId && c.classList.contains('open')) {
+                            c.classList.remove('open');
+                            ch.classList.remove('open');
+                        }
+                    });
+                    const content = document.getElementById('content-' + subId);
+                    const chevron = document.getElementById('chev-' + subId);
+                    if (content && !content.classList.contains('open')) {
+                        content.classList.add('open');
+                        chevron.classList.add('open');
+                    }
+                    if (content) content.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 60);
+            },
+
             switchTab(tabId) {
                 document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
                 document.getElementById('tab-' + tabId).classList.add('active');
@@ -523,7 +544,7 @@
 
                     gridHTML += `
                         <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden cursor-pointer transition-transform active:scale-95"
-                             onclick="app.switchTab('syllabus')">
+                             onclick="app.goToSubject('${sub.id}')">
                             <div class="${sub.color} h-1.5"></div>
                             <div class="p-4">
                                 <div class="${sub.bgLight} ${sub.textCol} w-10 h-10 rounded-xl flex items-center justify-center mb-3 shadow-sm shrink-0">
