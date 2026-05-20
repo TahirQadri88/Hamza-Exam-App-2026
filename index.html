@@ -624,15 +624,7 @@
                 for (let key in this.progress) { if (this.progress[key]) comp++; }
                 const pct = this.totalTasks === 0 ? 0 : Math.round((comp / this.totalTasks) * 100);
 
-                const lines = [
-                    `📚 ${STUDENT.name} — Revision Progress`,
-                    `🏫 ${STUDENT.school}`,
-                    `📅 Annual Exams: June 2026`,
-                    ``,
-                    `✅ Overall: ${pct}% (${comp}/${this.totalTasks} tasks done)`,
-                    ``
-                ];
-
+                const subjectLines = [];
                 SYLLABUS.forEach(sub => {
                     let sTot = 0, sComp = 0;
                     sub.items.forEach(item => item.c.forEach(col => {
@@ -640,12 +632,23 @@
                         if (this.progress[item.id + '-' + col]) sComp++;
                     }));
                     const sPct = sTot === 0 ? 0 : Math.round((sComp / sTot) * 100);
-                    const filled = Math.round(sPct / 10);
-                    const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
-                    lines.push(`${sub.title.padEnd(16)} ${sPct}%  ${bar}`);
+                    const dot = sPct === 100 ? '✅' : sPct >= 50 ? '🔶' : sPct > 0 ? '🔷' : '⬜';
+                    subjectLines.push(`${dot} ${sub.title}: ${sPct}% (${sComp}/${sTot})`);
                 });
 
-                const text = lines.join('\n');
+                const text = [
+                    `📚 ${STUDENT.name}`,
+                    `Revision Progress Report`,
+                    ``,
+                    `🏫 ${STUDENT.school}`,
+                    `📅 Annual Exams: June 2026`,
+                    ``,
+                    `Overall: ${pct}% complete — ${comp} of ${this.totalTasks} tasks done`,
+                    ``,
+                    `Subject Breakdown:`,
+                    ...subjectLines
+                ].join('\n');
+
                 if (navigator.share) {
                     navigator.share({ title: 'Hamza Revision Progress', text });
                 } else {
