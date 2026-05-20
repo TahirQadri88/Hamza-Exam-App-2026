@@ -186,9 +186,15 @@
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Exam Rules
                     </h2>
                     <ul class="space-y-3 text-[11px] font-bold text-rose-800/80 leading-relaxed">
-                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>LATE-COMERS: Will not be given extra time. Arrive early.</li>
-                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>STATIONERY: Complete pouch required. No exchange allowed.</li>
-                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>CLEARANCE: May 2026 fee dues must be fully cleared.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>1st–4th June: Normal school timings and class timetable will be followed.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>5th June 2026: OFF for Study Leave.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>TIMINGS: Exam timings from 6th June 2026 will be 07:55am to 10:55am.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>POSTPONED PAPER: Any postponed paper will be held on the very next working day of the last paper.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>ABSENTEES: Will be considered FAILED. No re-examination under any circumstances.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>STATIONERY: Students must bring their own. Exchange not allowed.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>CLEARANCE: May 2026 dues/fee must be fully paid before exams.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>UNFAIR MEANS: Student will be debarred from remaining exams without prior notice.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>LATE-COMERS: Will not be given extra time.</li>
                     </ul>
                 </div>
             </div>
@@ -343,17 +349,18 @@
 
         // --- VERBATIM DATA EXTRACTION ---
         const EXAMS = [
-            { d: '01 Jun', s: 'Computer',       t: 'Oral/Prac'  },
-            { d: '02 Jun', s: 'English',         t: 'Oral/Dict'  },
-            { d: '03 Jun', s: 'Islamiat',        t: 'Oral/Nazra' },
-            { d: '04 Jun', s: 'Urdu',            t: 'Oral/Dict'  },
-            { d: '06 Jun', s: 'English',         t: 'Written'    },
-            { d: '08 Jun', s: 'Mathematics',     t: 'Written'    },
-            { d: '10 Jun', s: 'Social Studies',  t: 'Written'    },
-            { d: '12 Jun', s: 'Computer',        t: 'Written'    },
-            { d: '15 Jun', s: 'Science',         t: 'Written'    },
-            { d: '17 Jun', s: 'Islamiat',        t: 'Written'    },
-            { d: '19 Jun', s: 'Urdu',            t: 'Written'    },
+            { d: '01 Jun', s: 'Computer',       t: 'Viva/Practical' },
+            { d: '02 Jun', s: 'English',         t: 'Dict/Reading/HW' },
+            { d: '03 Jun', s: 'Islamiat',        t: 'Nazra' },
+            { d: '04 Jun', s: 'Urdu',            t: 'Dict/Reading/HW' },
+            { d: '05 Jun', s: 'Study Leave',     t: 'OFF' },
+            { d: '06 Jun', s: 'English',         t: 'Written' },
+            { d: '08 Jun', s: 'Mathematics',     t: 'Written' },
+            { d: '10 Jun', s: 'Social Studies',  t: 'Written' },
+            { d: '12 Jun', s: 'Computer',        t: 'Written' },
+            { d: '15 Jun', s: 'Science',         t: 'Written' },
+            { d: '17 Jun', s: 'Islamiat',        t: 'Written' },
+            { d: '19 Jun', s: 'Urdu',            t: 'Written' },
         ];
 
         const ROUTINE = [
@@ -694,9 +701,10 @@
                 const today = new Date();
                 today.setHours(0, 0, 0, 0);
                 const html = EXAMS.map(e => {
-                    const isOral = e.t.toLowerCase().includes('oral') || e.t.toLowerCase().includes('prac');
-                    const accentClass = isOral ? 'bg-violet-500' : 'bg-brand-500';
-                    const badgeClass = isOral ? 'bg-violet-50 text-violet-600 border-violet-100' : 'bg-brand-50 text-brand-600 border-brand-100';
+                    const isOff = e.t === 'OFF';
+                    const isOral = !isOff && (e.t.toLowerCase().includes('viva') || e.t.toLowerCase().includes('dict') || e.t.toLowerCase().includes('nazra'));
+                    const accentClass = isOff ? 'bg-emerald-400' : isOral ? 'bg-violet-500' : 'bg-brand-500';
+                    const badgeClass = isOff ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : isOral ? 'bg-violet-50 text-violet-600 border-violet-100' : 'bg-brand-50 text-brand-600 border-brand-100';
 
                     const [dayNum, monthStr] = e.d.split(' ');
                     const examDate = new Date(`${monthStr} ${dayNum} 2026`);
@@ -721,7 +729,7 @@
                             </div>
                             <div class="flex-grow min-w-0">
                                 <div class="flex items-center gap-1">
-                                    <h3 class="font-black text-slate-800 text-[14px] tracking-tight leading-tight">${e.s}</h3>
+                                    <h3 class="font-black ${isOff ? 'text-emerald-700' : 'text-slate-800'} text-[14px] tracking-tight leading-tight">${e.s}</h3>
                                     ${daysLabel}
                                 </div>
                                 <span class="inline-block mt-1.5 text-[9px] uppercase font-black tracking-widest px-2.5 py-1 rounded-lg border ${badgeClass}">${e.t}</span>
