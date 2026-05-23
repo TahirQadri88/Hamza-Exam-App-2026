@@ -604,7 +604,7 @@
                         .select('data')
                         .eq('id', PROGRESS_ID)
                         .maybeSingle();
-                    if (error) { setSyncStatus('Offline'); return; }
+                    if (error) { setSyncStatus('Err: ' + error.message); return; }
                     if (data && data.data) {
                         this.progress = data.data;
                         try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e) {}
@@ -613,7 +613,7 @@
                         this.updateStats();
                     }
                     setSyncStatus('☁ Synced');
-                } catch(e) { setSyncStatus('Offline'); }
+                } catch(e) { setSyncStatus('Err: ' + e.message); }
             },
 
             async saveToSupabase() {
@@ -622,8 +622,8 @@
                     const { error } = await db
                         .from('progress')
                         .upsert({ id: PROGRESS_ID, data: this.progress, updated_at: new Date().toISOString() });
-                    setSyncStatus(error ? 'Offline' : '☁ Synced');
-                } catch(e) { setSyncStatus('Offline'); }
+                    setSyncStatus(error ? 'Err: ' + error.message : '☁ Synced');
+                } catch(e) { setSyncStatus('Err: ' + e.message); }
             },
 
             updateStats() {
