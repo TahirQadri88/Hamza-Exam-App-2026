@@ -15,6 +15,7 @@
     <link id="manifest-link" rel="manifest">
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -487,18 +488,7 @@
         const SB_URL = 'https://peubdekbjrzbpnbupyju.supabase.co';
         const SB_KEY = 'sb_publishable_yUsoLi0sVd_aTH2vM3_o7Q_3vZt7B4z';
         const PROGRESS_ID = 'hamza_2026';
-
-        async function sbFetch(path, opts = {}) {
-            return fetch(`${SB_URL}/rest/v1/${path}`, {
-                ...opts,
-                headers: {
-                    'apikey': SB_KEY,
-                    'Authorization': 'Bearer ' + SB_KEY,
-                    'Content-Type': 'application/json',
-                    ...(opts.headers || {})
-                }
-            });
-        }
+        const db = window.supabase.createClient(SB_URL, SB_KEY);
 
         function setSyncStatus(msg) {
             const el = document.getElementById('sync-status');
@@ -609,11 +599,14 @@
 
             async loadFromSupabase() {
                 try {
-                    const res = await sbFetch(`progress?id=eq.${PROGRESS_ID}&select=data`);
-                    if (!res.ok) { setSyncStatus('Offline'); return; }
-                    const rows = await res.json();
-                    if (rows && rows[0] && rows[0].data) {
-                        this.progress = rows[0].data;
+                    const { data, error } = await db
+                        .from('progress')
+                        .select('data')
+                        .eq('id', PROGRESS_ID)
+                        .maybeSingle();
+                    if (error) { setSyncStatus('Offline'); return; }
+                    if (data && data.data) {
+                        this.progress = data.data;
                         try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e) {}
                         this.renderSyllabus();
                         this.renderPrintLayout();
@@ -626,12 +619,10 @@
             async saveToSupabase() {
                 try {
                     setSyncStatus('☁ Saving…');
-                    await sbFetch('progress', {
-                        method: 'POST',
-                        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-                        body: JSON.stringify({ id: PROGRESS_ID, data: this.progress, updated_at: new Date().toISOString() })
-                    });
-                    setSyncStatus('☁ Synced');
+                    const { error } = await db
+                        .from('progress')
+                        .upsert({ id: PROGRESS_ID, data: this.progress, updated_at: new Date().toISOString() });
+                    setSyncStatus(error ? 'Offline' : '☁ Synced');
                 } catch(e) { setSyncStatus('Offline'); }
             },
 
