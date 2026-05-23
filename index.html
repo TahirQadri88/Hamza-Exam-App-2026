@@ -131,6 +131,12 @@
                 <div class="w-full h-2 bg-slate-900/50 rounded-full overflow-hidden shadow-inner border border-white/5">
                     <div id="ui-bar" class="h-full bg-gradient-to-r from-brand-400 to-emerald-400 rounded-full transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(52,211,153,0.5)]" style="width: 0%"></div>
                 </div>
+                <div class="flex items-center justify-end mt-2">
+                    <span id="sync-status" class="text-[9px] font-bold text-white/40 flex items-center gap-1">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                        Connecting…
+                    </span>
+                </div>
             </div>
         </div>
 
@@ -477,12 +483,34 @@
             }
         ];
 
+        // --- SUPABASE CLOUD SYNC ---
+        const SB_URL = 'https://peubdekbjrzbpnbupyju.supabase.co';
+        const SB_KEY = 'sb_publishable_yUsoLi0sVd_aTH2vM3_o7Q_3vZt7B4z';
+        const PROGRESS_ID = 'hamza_2026';
+
+        async function sbFetch(path, opts = {}) {
+            return fetch(`${SB_URL}/rest/v1/${path}`, {
+                ...opts,
+                headers: {
+                    'apikey': SB_KEY,
+                    'Authorization': 'Bearer ' + SB_KEY,
+                    'Content-Type': 'application/json',
+                    ...(opts.headers || {})
+                }
+            });
+        }
+
+        function setSyncStatus(msg) {
+            const el = document.getElementById('sync-status');
+            if (el) el.lastChild.textContent = msg;
+        }
+
         // --- APP LOGIC ---
         window.app = {
             progress: {},
             totalTasks: 0,
 
-            init() {
+            async init() {
                 this.calculateTotal();
                 try {
                     const saved = localStorage.getItem('hamza_progress');
@@ -492,6 +520,7 @@
                 this.renderSyllabus();
                 this.renderPrintLayout();
                 this.updateStats();
+                this.loadFromSupabase();
             },
 
             calculateTotal() {
@@ -561,6 +590,7 @@
             toggleCheck(id) {
                 this.progress[id] = !this.progress[id];
                 try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e) {}
+                this.saveToSupabase();
                 this.updateStats();
 
                 const btn = document.getElementById('btn-' + id);
@@ -575,6 +605,34 @@
 
                 const pbox = document.getElementById('pbox-' + id);
                 if(pbox) pbox.innerHTML = this.progress[id] ? '<div class="pchk-fill"></div>' : '';
+            },
+
+            async loadFromSupabase() {
+                try {
+                    const res = await sbFetch(`progress?id=eq.${PROGRESS_ID}&select=data`);
+                    if (!res.ok) { setSyncStatus('Offline'); return; }
+                    const rows = await res.json();
+                    if (rows && rows[0] && rows[0].data) {
+                        this.progress = rows[0].data;
+                        try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e) {}
+                        this.renderSyllabus();
+                        this.renderPrintLayout();
+                        this.updateStats();
+                    }
+                    setSyncStatus('☁ Synced');
+                } catch(e) { setSyncStatus('Offline'); }
+            },
+
+            async saveToSupabase() {
+                try {
+                    setSyncStatus('☁ Saving…');
+                    await sbFetch('progress', {
+                        method: 'POST',
+                        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+                        body: JSON.stringify({ id: PROGRESS_ID, data: this.progress, updated_at: new Date().toISOString() })
+                    });
+                    setSyncStatus('☁ Synced');
+                } catch(e) { setSyncStatus('Offline'); }
             },
 
             updateStats() {
@@ -694,6 +752,7 @@
                     try {
                         this.progress = JSON.parse(e.target.result);
                         try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e2) {}
+                        this.saveToSupabase();
                         this.renderSyllabus();
                         this.renderPrintLayout();
                         this.updateStats();
