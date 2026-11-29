@@ -114,8 +114,8 @@
                         <p class="text-white/60 text-[10px] font-black uppercase tracking-[0.08em] mb-2.5 leading-tight">AIMS Cambridge System Campus II</p>
                         <div class="flex items-center gap-2">
                             <span class="bg-slate-700/80 text-white text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border border-slate-500/50 shadow-sm">ID: 1922</span>
-                            <span class="bg-brand-500/80 text-white text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border border-brand-400/50 shadow-sm">Grade IV</span>
-                            <span class="ml-auto text-white/40 text-[9px] font-bold uppercase tracking-wider">2025–26</span>
+                            <span class="bg-brand-500/80 text-white text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border border-brand-400/50 shadow-sm">Grade V</span>
+                            <span class="ml-auto text-white/40 text-[9px] font-bold uppercase tracking-wider">2026–27</span>
                         </div>
                     </div>
                 </div>
@@ -190,9 +190,14 @@
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Exam Rules
                     </h2>
                     <ul class="space-y-3 text-[11px] font-bold text-rose-800/80 leading-relaxed">
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>TIMINGS (Oral, 1–3 Dec): Normal school timings. Written exams (5 Dec onwards): 7:55 AM – 11:30 AM.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>4th December 2026: Study Leave (OFF).</li>
                         <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>LATE-COMERS: Will not be given extra time. Arrive early.</li>
-                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>STATIONERY: Complete pouch required. No exchange allowed.</li>
-                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>CLEARANCE: May 2026 fee dues must be fully cleared.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>STATIONERY: No exchange of stationery allowed.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>UNFAIR MEANS: Student will be debarred from examination.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>CLEARANCE: Fee dues up to November 2026 must be fully cleared.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>ABSENCE: No re-examination will be taken in case of absence.</li>
+                        <li class="flex items-start gap-2.5"><div class="w-1.5 h-1.5 bg-rose-500 rounded-full mt-1.5 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>POSTPONED PAPER: Will be held on the very next working day after the last paper.</li>
                     </ul>
                 </div>
             </div>
@@ -338,18 +343,31 @@
             father: 'Muhammad Tahir Qadri',
             school: 'AIMS Cambridge System Campus II',
             id: '1922',
-            grade: 'IV',
-            year: '2025–26'
+            grade: 'V',
+            year: '2026–27'
         };
 
         // --- VERBATIM DATA EXTRACTION ---
         const EXAMS = [
-            { d: '01 Jun', s: 'Computer', t: 'Oral/Prac' }, { d: '02 Jun', s: 'English', t: 'Oral/Dict' },
-            { d: '03 Jun', s: 'Islamiat', t: 'Oral/Nazra' }, { d: '04 Jun', s: 'Urdu', t: 'Oral/Dict' },
-            { d: '08 Jun', s: 'Mathematics', t: 'Written' }, { d: '10 Jun', s: 'Social Studies', t: 'Written' },
-            { d: '12 Jun', s: 'Computer', t: 'Written' }, { d: '15 Jun', s: 'Science', t: 'Written' },
-            { d: '17 Jun', s: 'Islamiat', t: 'Written' }, { d: '19 Jun', s: 'Urdu', t: 'Written' },
-            { d: '22 Jun', s: 'English', t: 'Written' },
+            { d: '01 Dec', s: 'Urdu',          t: 'Dic/Read/HW'  },
+            { d: '02 Dec', s: 'English',        t: 'Dic/Read/HW'  },
+            { d: '03 Dec', s: 'Islamiat',       t: 'Oral/Nazra'   },
+            { d: '04 Dec', s: 'Study Leave',    t: 'OFF'          },
+            { d: '05 Dec', s: 'Computer',       t: 'Written'      },
+            { d: '06 Dec', s: 'Sunday',         t: 'OFF'          },
+            { d: '07 Dec', s: 'Mathematics',    t: 'Written'      },
+            { d: '08 Dec', s: 'Tuesday',        t: 'OFF'          },
+            { d: '09 Dec', s: 'Social Studies', t: 'Written'      },
+            { d: '10 Dec', s: 'Thursday',       t: 'OFF'          },
+            { d: '11 Dec', s: 'Urdu',           t: 'Written'      },
+            { d: '12 Dec', s: 'Saturday',       t: 'OFF'          },
+            { d: '13 Dec', s: 'Sunday',         t: 'OFF'          },
+            { d: '14 Dec', s: 'English',        t: 'Written'      },
+            { d: '15 Dec', s: 'Tuesday',        t: 'OFF'          },
+            { d: '16 Dec', s: 'Islamiat',       t: 'Written'      },
+            { d: '17 Dec', s: 'Thursday',       t: 'OFF'          },
+            { d: '18 Dec', s: 'Science',        t: 'Written'      },
+            { d: '19 Dec', s: 'Saturday',       t: 'OFF'          },
         ];
 
         const ROUTINE = [
@@ -361,100 +379,100 @@
 
         const SYLLABUS = [
             {
-                id: 'eng', title: 'English', sub: 'Oxford Discover Bk 4 & Wb', rtl: false,
+                id: 'eng', title: 'English', sub: 'Oxford Discover Bk 5 & Wb', rtl: false,
                 color: 'bg-blue-500', bgLight: 'bg-blue-50', textCol: 'text-blue-600',
-                cols: [{id:'b', l:'Bk'}, {id:'c', l:'Cp'}, {id:'w', l:'Wb'}],
+                cols: [{id:'b', l:'Book'}, {id:'c', l:'Copy'}, {id:'w', l:'W.Book'}],
                 items: [
-                    { id: 'e1', t: 'Unit 8: Sketches in a Gallery', i: 'Bk: 76-85 | Wb: 67-77', c: ['b','c','w'] },
-                    { id: 'e2', t: 'Unit 9: Jakarta - A Big City Snapshot', i: 'Bk: 86-95 | Wb: 78-85', c: ['b','c','w'] },
-                    { id: 'e3', t: 'Unit 10: Mayor For a Day', i: 'Bk: 96-105 | Wb: 86-94', c: ['b','c','w'] },
-                    { id: 'e4', t: 'Unit 11: Understanding Viruses', i: 'Bk: 106-115 | Wb: 97-104', c: ['b','c','w'] },
-                    { id: 'e5', t: 'Unit 12: The Human Body', i: 'Bk: 116-125 | Wb: 105-113', c: ['b','c','w'] },
-                    { id: 'e6', t: 'Unit 13: From Newspaper to Smart Phone', i: 'Bk: 126-135 | Wb: 116-123', c: ['b','c','w'] },
-                    { id: 'e7', t: 'Dictation: Unit 8 & 9', i: 'Written', c: ['c'] },
-                    { id: 'e8', t: 'Reading & Handwriting (Unseen)', i: 'Oral/Written', c: ['c'] },
-                    { id: 'e9', t: 'Comprehension & Composition (Unseen)', i: 'Written', c: ['c'] }
-                ], note: 'Practice all work from copy, book, workbook and given worksheets.'
+                    { id: 'e1', t: 'Unit 1: Dreaming of Dodos', i: 'Bk: 6-15 | Wb: 2-9', c: ['b','c','w'] },
+                    { id: 'e2', t: 'Unit 2: Save Our Tigers!', i: 'Bk: 16-25 | Wb: 10-19', c: ['b','c','w'] },
+                    { id: 'e3', t: 'Unit 3: "The Cavity" / "Have you any Idea?"', i: 'Bk: 26-35 | Wb: 22-29', c: ['b','c','w'] },
+                    { id: 'e4', t: 'Unit 4: Teeth: Not Just for Eating', i: 'Bk: 36-45 | Wb: 30-39', c: ['b','c','w'] },
+                    { id: 'e5', t: 'Report', i: 'Written', c: ['c'] },
+                    { id: 'e6', t: 'Dict & Para: Unit 1 & 2', i: 'Written', c: ['c'] },
+                    { id: 'e7', t: 'Reading & Handwriting (Unseen)', i: 'Oral/Written', c: ['c'] }
+                ], note: 'Practice all work from book, workbook and copy. Comprehension and composition topics will be unseen.'
             },
             {
-                id: 'mat', title: 'Mathematics', sub: 'Primary Math Bk 4 & Wb 4-B', rtl: false,
+                id: 'mat', title: 'Mathematics', sub: 'Primary Math Bk 5 & Wb 5-A', rtl: false,
                 color: 'bg-rose-500', bgLight: 'bg-rose-50', textCol: 'text-rose-600',
-                cols: [{id:'b', l:'Bk'}, {id:'c', l:'Cp'}, {id:'w', l:'Wb'}],
+                cols: [{id:'b', l:'Book'}, {id:'c', l:'Copy'}, {id:'w', l:'W.Book'}],
                 items: [
-                    { id: 'm1', t: '1. Squares and Rectangles', i: 'Bk: 132-137 | Wb 4A: 131-137', c: ['b','c','w'] },
-                    { id: 'm2', t: '2. Decimals (I)', i: 'Bk: 148-184 | Wb 4B: 1-27', c: ['b','c','w'] },
-                    { id: 'm3', t: '3. Decimals (II)', i: 'Bk: 186-216 | Wb 4B: 33-50', c: ['b','c','w'] },
-                    { id: 'm4', t: '4. Area and Perimeter', i: 'Bk: 218-233 | Wb 4B: 75-93', c: ['b','c','w'] },
-                    { id: 'm5', t: '5. Tables and Line Graphs', i: 'Bk: 234-250 | Wb 4B: 101-110', c: ['b','c','w'] }
-                ], note: 'Practice all word problems, work from copy, book, workbook and worksheets.'
+                    { id: 'm1', t: '1. Number Upto 10 Million', i: 'Bk: 1-20 | Wb: 1-10', c: ['b','c','w'] },
+                    { id: 'm2', t: '2. Four Operation', i: 'Bk: 22-52 | Wb: 17-37', c: ['b','c','w'] },
+                    { id: 'm3', t: '3. Introduction of Algebra', i: 'Bk: 53-60 | Wb: 45-47', c: ['b','c','w'] },
+                    { id: 'm4', t: '4. Fraction', i: 'Bk: 62-99 | Wb: 53-75', c: ['b','c','w'] }
+                ], note: 'Practice all work done in book, workbook and copy.'
             },
             {
-                id: 'sci', title: 'Science', sub: 'New Oxford Primary Science Bk 4', rtl: false,
+                id: 'sci', title: 'Science', sub: 'New Oxford Primary Science Bk 5', rtl: false,
                 color: 'bg-emerald-500', bgLight: 'bg-emerald-50', textCol: 'text-emerald-600',
-                cols: [{id:'b', l:'Bk'}, {id:'c', l:'Cp'}, {id:'s', l:'Ws'}],
+                cols: [{id:'b', l:'Book'}, {id:'c', l:'Copy'}, {id:'s', l:'W.Sheet'}],
                 items: [
-                    { id: 's1', t: '1. Sound', i: 'Pg: 73-84', c: ['b','c','s'] },
-                    { id: 's2', t: '2. Electricity & Simple Electric Current', i: 'Pg: 86-91', c: ['b','c','s'] },
-                    { id: 's3', t: '3. Force and Motion', i: 'Pg: 92-103', c: ['b','c','s'] },
-                    { id: 's4', t: '4. Earth and Its Resources', i: 'Pg: 105-112', c: ['b','c','s'] },
-                    { id: 's5', t: "5. Earth's Weather and Climate", i: 'Pg: 113-119', c: ['b','c','s'] },
-                    { id: 's6', t: '6. Earth in the Solar System', i: 'Pg: 120-130', c: ['b','c','s'] }
+                    { id: 's1', t: '1. Classification of Living Things', i: 'Pg: 2-17', c: ['b','c','s'] },
+                    { id: 's2', t: '2. Microorganisms', i: 'Pg: 18-27', c: ['b','c','s'] },
+                    { id: 's3', t: '3. Flowers and Seeds', i: 'Pg: 28-37', c: ['b','c','s'] },
+                    { id: 's4', t: '4. Environment Change', i: 'Pg: 40-48', c: ['b','c','s'] }
                 ], note: 'Read and learn all work thoroughly from book, copy and worksheets.'
             },
             {
-                id: 'sst', title: 'Social Studies', sub: 'New Oxford Social Studies Bk 4', rtl: false,
+                id: 'sst', title: 'Social Studies', sub: 'New Oxford Social Studies Bk 5', rtl: false,
                 color: 'bg-amber-500', bgLight: 'bg-amber-50', textCol: 'text-amber-600',
-                cols: [{id:'b', l:'Bk'}, {id:'c', l:'Cp'}, {id:'s', l:'Ws'}],
+                cols: [{id:'b', l:'Book'}, {id:'c', l:'Copy'}, {id:'s', l:'W.Sheet'}],
                 items: [
-                    { id: 'ss1', t: '1. Water and Power', i: 'Pg: 45-52', c: ['b','c','s'] },
-                    { id: 'ss2', t: '2. People and Work', i: 'Pg: 63-68', c: ['b','c','s'] },
-                    { id: 'ss3', t: '3. Money', i: 'Pg: 70-73', c: ['b','c','s'] },
-                    { id: 'ss4', t: '4. Our Past', i: 'Pg: 75-79', c: ['b','c','s'] },
-                    { id: 'ss5', t: '5. A History of Pakistan', i: 'From Book', c: ['b','c','s'] }
+                    { id: 'ss1', t: '1. World Geography', i: 'Pg: 2-6', c: ['b','c','s'] },
+                    { id: 'ss2', t: '2. Mineral, Power, Resources & Industries', i: 'Pg: 16-25', c: ['b','c','s'] },
+                    { id: 'ss3', t: '3. World Climate', i: 'Pg: 7-15', c: ['b','c','s'] },
+                    { id: 'ss4', t: '4. Ancient Civilization of the World', i: 'Pg: 114-117', c: ['b','c','s'] },
+                    { id: 'ss5', t: '5. Human Rights', i: 'Pg: 127-131', c: ['b','c','s'] },
+                    { id: 'ss6', t: '6. Our Country', i: 'Pg: 36-49', c: ['b','c','s'] }
                 ], note: 'Learn all work done in book, copy and worksheets.'
             },
             {
-                id: 'isl', title: 'Islamiat', sub: 'اسلامیات "جز چہارم" (الصفة دار الاشاعت)', rtl: true,
+                id: 'isl', title: 'Islamiat', sub: 'اسلامیات "جزءِ پنجم" (الصفۃ دارالاشاعت)', rtl: true,
                 color: 'bg-teal-500', bgLight: 'bg-teal-50', textCol: 'text-teal-600',
-                cols: [{id:'b', l:'Bk'}, {id:'c', l:'Cp'}, {id:'o', l:'Oral'}],
+                cols: [{id:'b', l:'Book'}, {id:'c', l:'Copy'}, {id:'o', l:'Oral'}],
                 items: [
-                    { id: 'i1', t: '۱۔ سورۃ الفلق، سورۃ الناس', i: 'Pg 9-10', c: ['b','c','o'] },
-                    { id: 'i2', t: '۲۔ احادیث مبارکہ (۴، ۵، ۶، ۷)', i: 'Pg 15', c: ['b','c'] },
-                    { id: 'i3', t: '۳۔ انبیاء ورسل', i: 'Pg 23-24', c: ['b','c'] },
-                    { id: 'i4', t: '۴۔ آسمانی کتابیں', i: 'Pg 21-22', c: ['b','c'] },
-                    { id: 'i5', t: '۵۔ حقوق اللہ کی ادائیگی', i: 'Pg 37-40', c: ['b','c'] },
-                    { id: 'i6', t: '۶۔ نماز کی ادائیگی کا طریقہ', i: 'Written', c: ['b','c'] },
-                    { id: 'i7', t: 'زبانی: آیت کریمہ (عربی)، دعائے قنوت، دیگر دعائیں', i: 'Oral Only', c: ['o'] }
-                ], note: 'نوٹ: دی گئی تمام دعائیں اور سورتیں زبانی یاد کریں۔'
+                    { id: 'i1', t: '۱۔ سورۃ الکافرون (ترجمہ) + قرآن میں اشیاء کے نام', i: 'Pg 8، 12', c: ['b','c'] },
+                    { id: 'i2', t: '۲۔ احادیث مبارکہ (۱، ۲، ۳، ۴، ۵)', i: 'Pg 15', c: ['b','c'] },
+                    { id: 'i3', t: '۳۔ ارکان الایمان', i: 'Pg 18-20', c: ['b','c'] },
+                    { id: 'i4', t: '۴۔ موت و قبر', i: 'From Book', c: ['b','c'] },
+                    { id: 'i5', t: '۵۔ نماز', i: 'Pg 25-27', c: ['b','c'] },
+                    { id: 'i6', t: '۶۔ احکام نماز', i: 'Pg 31-33', c: ['b','c'] },
+                    { id: 'i7', t: '۷۔ ماہِ رمضان کے روزے', i: 'Pg 36-37', c: ['b','c'] },
+                    { id: 'i8', t: '۸۔ ایفائے عہد', i: 'Pg 38-39', c: ['b','c'] },
+                    { id: 'i9', t: '۹۔ حضور ﷺ کا زمانہ نوعمری', i: 'Pg 46-47', c: ['b','c'] },
+                    { id: 'i10', t: '۱۰۔ حضرت ہود علیہ السلام', i: 'Pg 53-55', c: ['b','c'] },
+                    { id: 'i11', t: 'زبانی: تسبیح ملائکہ، سورۃ الکافرون، دعائیں', i: 'Pg 5، 6، 8', c: ['o'] }
+                ], note: 'نوٹ: نماز صفحہ ۲۵ — تمام دعائیں اور سورت زبانی یاد کریں۔'
             },
             {
-                id: 'com', title: 'Computer', sub: 'Keyboard Book - 4', rtl: false,
+                id: 'com', title: 'Computer', sub: 'Keyboard Book - 5', rtl: false,
                 color: 'bg-indigo-500', bgLight: 'bg-indigo-50', textCol: 'text-indigo-600',
-                cols: [{id:'b', l:'Bk'}, {id:'c', l:'Cp'}, {id:'p', l:'Prac'}],
+                cols: [{id:'b', l:'Book'}, {id:'c', l:'Copy'}, {id:'p', l:'Prac'}],
                 items: [
-                    { id: 'c1', t: '1. Fundamentals of Design Thinking', i: 'Pg: 42-48', c: ['b','c'] },
-                    { id: 'c2', t: '2. Cloud Computing', i: 'Pg: 49-58', c: ['b','c'] },
-                    { id: 'c3', t: '3. Introduction to Coding and AI', i: 'Pg: 59-78', c: ['b','c'] },
-                    { id: 'c4', t: '4. Practical (Canva) + Viva', i: 'Prac/Oral', c: ['c','p'] }
-                ], note: 'Read and learn thoroughly. Viva questions provided.'
+                    { id: 'c1', t: '1. Introduction to AI and its Application', i: 'Pg: 2-16', c: ['b','c'] },
+                    { id: 'c2', t: '2. Creating Media', i: 'Pg: 17-25', c: ['b','c'] },
+                    { id: 'c3', t: '3. Fundamentals of Digital Marketing', i: 'Pg: 26-37', c: ['b','c'] },
+                    { id: 'c4', t: '4. Practical + Viva (Digital Marketing)', i: 'Prac/Oral', c: ['c','p'] }
+                ], note: 'Read and learn thoroughly. Viva questions are already provided.'
             },
             {
-                id: 'urd', title: 'Urdu', sub: 'اردو کا گلدستہ "نرگس"', rtl: true,
+                id: 'urd', title: 'Urdu', sub: 'کاروان اردو بک ۵ (پیرا ماؤنٹ)', rtl: true,
                 color: 'bg-violet-500', bgLight: 'bg-violet-50', textCol: 'text-violet-600',
-                cols: [{id:'b', l:'Bk'}, {id:'c', l:'Cp'}, {id:'s', l:'Ws'}],
+                cols: [{id:'b', l:'Book'}, {id:'c', l:'Copy'}, {id:'s', l:'W.Sheet'}],
                 items: [
-                    { id: 'u1', t: '۱۔ ہماری قومی زبان اردو', i: 'Pg 39-45', c: ['b','c','s'] },
-                    { id: 'u2', t: '۲۔ پہاڑ اور گلہری (نظم)', i: 'Pg 46-49', c: ['b','c','s'] },
-                    { id: 'u3', t: '۳۔ خدمت خلق', i: 'Pg 51-59', c: ['b','c','s'] },
-                    { id: 'u4', t: '۴۔ جوتے میں کیل (نظم)', i: 'Pg 60-64', c: ['b','c','s'] },
-                    { id: 'u5', t: '۵۔ اُف میرے دانت', i: 'Pg 65-70', c: ['b','c','s'] },
-                    { id: 'u6', t: '۶۔ راشد منہاس شہید', i: 'Pg 81-86', c: ['b','c','s'] },
-                    { id: 'u7', t: '۷۔ محنت کا پھل', i: 'Pg 91-97', c: ['b','c','s'] },
-                    { id: 'u8', t: '۸۔ کہانی نگاری / ۹۔ مضمون نویسی', i: 'Pg 105 / 45, 64', c: ['c','s'] },
-                    { id: 'u9', t: '۱۰۔ تفہیم / ۱۱۔ درخواست', i: 'Pg 117 / 116', c: ['c','s'] },
-                    { id: 'u10', t: '۱۲۔ قواعد', i: 'Pg 89-129', c: ['b','c','s'] },
-                    { id: 'u11', t: 'خوشخطی، بلند خوانی، املا', i: 'Oral/Written', c: ['c'] }
-                ], note: 'نوٹ: تفہیم اور انشاء پردازی کے مضامین کاپی سے مختلف دیے جائیں گے۔'
+                    { id: 'u1', t: '۱۔ حمد باری تعالی (حم)', i: 'Pg 1-4', c: ['b','c','s'] },
+                    { id: 'u2', t: '۲۔ محبت وشفقت کے پیکر حضرت محمدﷺ (سیرت)', i: 'Pg 5-9', c: ['b','c','s'] },
+                    { id: 'u3', t: '۳۔ تفنیم (تحریری)', i: 'Pg 16-19', c: ['b','c','s'] },
+                    { id: 'u4', t: '۴۔ غصہ', i: 'Pg 20-25', c: ['b','c','s'] },
+                    { id: 'u5', t: '۵۔ نوجوان سپہ سالار (تاریخی مضمون)', i: 'Pg 26-31', c: ['b','c','s'] },
+                    { id: 'u6', t: '۷۔ نمک کا شہر (مضمون)', i: 'Pg 37-41', c: ['b','c','s'] },
+                    { id: 'u7', t: '۱۲۔ تصویری تفہیم', i: 'Pg 64-65', c: ['b','c','s'] },
+                    { id: 'u8', t: 'سونا اور ہمدردی', i: 'Pg 42-47', c: ['b','c','s'] },
+                    { id: 'u9', t: 'مضمون', i: 'Pg 157-158', c: ['c','s'] },
+                    { id: 'u10', t: 'خوشخطی اور بلند خوانی (Unseen)', i: 'زبانی/تحریری', c: ['c'] },
+                    { id: 'u11', t: 'املا: سبق ۲ (سیرت)', i: 'زبانی', c: ['c'] }
+                ], note: 'تفہیم اور انشاء پردازی کے مضامین کاپی میں کروائے گئے مضامین سے مختلف دیے جائیں گے۔'
             }
         ];
 
@@ -571,7 +589,7 @@
                 const lines = [
                     `📚 ${STUDENT.name} — Revision Progress`,
                     `🏫 ${STUDENT.school}`,
-                    `📅 Annual Exams: June 2026`,
+                    `📅 Mid Term Exams: Dec 2026`,
                     ``,
                     `✅ Overall: ${pct}% (${comp}/${this.totalTasks} tasks done)`,
                     ``
@@ -740,7 +758,7 @@
                 <div class="a5-page">
                     <div class="text-center mb-3 border-b-2 border-black pb-2">
                         <h1 class="text-[14px] font-black uppercase tracking-widest text-black m-0">${STUDENT.school}</h1>
-                        <p class="text-[8.5px] font-bold uppercase tracking-widest mt-0.5 text-black m-0">Annual Examination 2026 • ${STUDENT.year}</p>
+                        <p class="text-[8.5px] font-bold uppercase tracking-widest mt-0.5 text-black m-0">Mid Term Examination 2026-27 • ${STUDENT.year}</p>
                     </div>
                     <div class="border-2 border-black p-2.5 mb-3 flex justify-between items-center rounded-sm">
                         <div>
@@ -751,19 +769,19 @@
                             <p class="text-[10px] font-black uppercase m-0">Grade ${STUDENT.grade}</p><p class="text-[8.5px] font-bold mt-0.5 m-0">ID: ${STUDENT.id}</p>
                         </div>
                     </div>
-                    <div class="phead mt-1">1. Oral & Practical Exams (07:55 AM)</div>
+                    <div class="phead mt-1">1. Oral Exams (Normal School Timings)</div>
                     <table class="ptable mt-1">
                         <thead><tr><th style="width:22%">Date</th><th style="width:25%">Subject</th><th>Syllabus / Focus</th></tr></thead>
                         <tbody>
-                            ${EXAMS.slice(0,4).map(e => `<tr><td class="font-bold">${e.d}</td><td class="uppercase font-bold">${e.s}</td><td class="font-medium">${e.t}</td></tr>`).join('')}
-                            <tr class="no-b"><td class="font-bold pt-1.5 border-t border-black">05 Jun</td><td colspan="2" class="font-bold pt-1.5 border-t border-black">STUDY LEAVE (OFF) — Prep for Math</td></tr>
+                            ${EXAMS.slice(0,3).map(e => `<tr><td class="font-bold">${e.d}</td><td class="uppercase font-bold">${e.s}</td><td class="font-medium">${e.t}</td></tr>`).join('')}
+                            <tr class="no-b"><td class="font-bold pt-1.5 border-t border-black">04 Dec</td><td colspan="2" class="font-bold pt-1.5 border-t border-black">STUDY LEAVE (OFF) — Prep for Written Exams</td></tr>
                         </tbody>
                     </table>
-                    <div class="phead mt-3">2. Written Exams (07:55 AM - 10:55 AM)</div>
+                    <div class="phead mt-3">2. Written Exams (07:55 AM - 11:30 AM)</div>
                     <table class="ptable mt-1 border-b-2 border-black">
                         <thead><tr><th style="width:22%">Date</th><th style="width:40%">Subject</th><th>Exam Type</th></tr></thead>
                         <tbody>
-                            ${EXAMS.slice(4).map((e,i) => `<tr class="${i===6?'no-b':''}"><td>${e.d}</td><td class="uppercase font-black tracking-wider">${e.s}</td><td class="font-medium">Written</td></tr>`).join('')}
+                            ${EXAMS.filter(e=>e.t!=='OFF').slice(3).map((e,i,arr) => `<tr class="${i===arr.length-1?'no-b':''}"><td>${e.d}</td><td class="uppercase font-black tracking-wider">${e.s}</td><td class="font-medium">Written</td></tr>`).join('')}
                         </tbody>
                     </table>
                     <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 1 / 4</span></div>
@@ -810,7 +828,7 @@
                         ${ROUTINE.map(r=>`<li><span class="w-16 inline-block font-black">${r.t}:</span> ${r.d}</li>`).join('')}
                     </ul></div>
                     <ul class="list-disc pl-3.5 mt-2.5 text-[8px] font-bold space-y-0.5 leading-tight">
-                        <li><span class="font-black">LATE-COMERS:</span> Will receive ZERO extra time.</li><li><span class="font-black">STATIONERY:</span> No exchange allowed.</li><li><span class="font-black">CLEARANCE:</span> May 2026 fee dues must be cleared.</li>
+                        <li><span class="font-black">TIMINGS:</span> Oral (1-3 Dec): Normal. Written (5 Dec+): 7:55 AM – 11:30 AM.</li><li><span class="font-black">LATE-COMERS:</span> Will receive ZERO extra time.</li><li><span class="font-black">STATIONERY:</span> No exchange allowed.</li><li><span class="font-black">UNFAIR MEANS:</span> Student will be debarred.</li><li><span class="font-black">CLEARANCE:</span> Fee dues up to Nov 2026 must be cleared.</li><li><span class="font-black">ABSENCE:</span> No re-examination taken.</li>
                     </ul></div>
                     <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 4 / 4</span></div></div>`;
 
