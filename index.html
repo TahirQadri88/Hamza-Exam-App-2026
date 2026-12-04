@@ -15,6 +15,7 @@
     <link id="manifest-link" rel="manifest">
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -131,7 +132,26 @@
                 <div class="w-full h-2 bg-slate-900/50 rounded-full overflow-hidden shadow-inner border border-white/5">
                     <div id="ui-bar" class="h-full bg-gradient-to-r from-brand-400 to-emerald-400 rounded-full transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(52,211,153,0.5)]" style="width: 0%"></div>
                 </div>
+                <div class="flex items-center justify-end mt-2">
+                    <span id="sync-status" class="text-[9px] font-bold text-white/40 flex items-center gap-1">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                        Connecting…
+                    </span>
+                </div>
             </div>
+        </div>
+
+        <!-- Tab Navigation Strip -->
+        <div class="flex items-center justify-between px-4 py-2.5 bg-white border-b border-slate-100 shadow-sm z-20 relative">
+            <button id="nav-prev-btn" onclick="app.goToPrevTab()" style="visibility:hidden" class="btn-press flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-[10px] font-black uppercase tracking-wider">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+                Back
+            </button>
+            <span id="nav-curr-title" class="text-[11px] font-black uppercase tracking-widest text-slate-700">Home</span>
+            <button id="nav-next-btn" onclick="app.goToNextTab()" class="btn-press flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-[10px] font-black uppercase tracking-wider">
+                Next
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
         </div>
 
         <!-- Scrollable Body -->
@@ -140,25 +160,15 @@
             <!-- TAB: HOME / SCHEDULE -->
             <div id="tab-home" class="tab-content active">
 
-                <!-- SUBJECT PROGRESS WIDGET (HOME SCREEN) -->
-                <div class="bg-white rounded-[24px] p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 mb-6">
-                    <div class="flex items-center gap-3 mb-5">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center shrink-0">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V10m0 0l-3 3m3-3l3 3M12 4v2"/></svg>
-                        </div>
-                        <h2 class="text-sm font-black uppercase tracking-widest text-slate-900">Subject Progress</h2>
+                <!-- SUBJECT CARDS GRID (HOME SCREEN) -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3 px-1">
+                        <h2 class="text-xs font-black uppercase tracking-widest text-slate-800">My Subjects</h2>
+                        <button onclick="app.switchTab('syllabus')" class="text-[10px] font-black text-brand-600 uppercase tracking-wider">Checklist →</button>
                     </div>
-                    <div id="home-subject-progress" class="space-y-4">
-                        <!-- Populated dynamically by JavaScript -->
-                    </div>
+                    <div id="home-subject-grid" class="grid grid-cols-2 gap-3"></div>
                 </div>
 
-                <!-- EXAM SCHEDULE WIDGET -->
-                <div class="flex items-center gap-2 mb-4 px-1">
-                    <div class="w-1.5 h-4 bg-brand-500 rounded-full"></div>
-                    <h2 class="text-xs font-black uppercase tracking-widest text-slate-800">Exam Schedule</h2>
-                </div>
-                <div id="exam-list" class="space-y-3.5"></div>
             </div>
 
             <!-- TAB: SYLLABUS -->
@@ -170,20 +180,13 @@
                 <div id="syllabus-list" class="space-y-4"></div>
             </div>
 
-            <!-- TAB: ROUTINE -->
+            <!-- TAB: SCHEDULE -->
             <div id="tab-routine" class="tab-content">
-                <div class="bg-white rounded-[24px] p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 mb-5">
-                    <div class="flex items-center gap-2 mb-6">
-                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                        </div>
-                        <h2 class="text-sm font-black uppercase tracking-widest text-slate-900">Daily Routine</h2>
-                    </div>
-                    <!-- relative container for the vertical timeline line -->
-                    <div class="relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-brand-100 before:via-brand-200 before:to-transparent">
-                        <div id="routine-list" class="space-y-5"></div>
-                    </div>
+                <div class="flex items-center gap-2 mb-4 px-1">
+                    <div class="w-1.5 h-4 bg-brand-500 rounded-full"></div>
+                    <h2 class="text-xs font-black uppercase tracking-widest text-slate-800">Exam Schedule</h2>
                 </div>
+                <div id="exam-list" class="space-y-3.5 mb-6"></div>
 
                 <div class="bg-gradient-to-br from-rose-50 to-orange-50 rounded-[24px] p-6 shadow-sm border border-rose-100">
                     <h2 class="text-xs font-black uppercase tracking-widest text-rose-900 mb-4 flex items-center gap-2">
@@ -292,7 +295,7 @@
             </button>
             <button onclick="app.switchTab('routine')" id="nav-routine" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl transition-all text-slate-400">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                <span class="text-[9px] font-black uppercase tracking-widest">Routine</span>
+                <span class="text-[9px] font-black uppercase tracking-widest">Schedule</span>
             </button>
             <button onclick="app.switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl transition-all text-slate-400">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -347,10 +350,13 @@
             year: '2026–27'
         };
 
+        const TAB_ORDER = ['home', 'syllabus', 'routine', 'settings'];
+        const TAB_NAMES = { home: 'Home', syllabus: 'Syllabus', routine: 'Schedule', settings: 'Settings' };
+
         // --- VERBATIM DATA EXTRACTION ---
         const EXAMS = [
-            { d: '01 Dec', s: 'Urdu',          t: 'Dic/Read/HW'  },
-            { d: '02 Dec', s: 'English',        t: 'Dic/Read/HW'  },
+            { d: '01 Dec', s: 'Urdu',          t: 'Dict/Read/HW'  },
+            { d: '02 Dec', s: 'English',        t: 'Dict/Read/HW'  },
             { d: '03 Dec', s: 'Islamiat',       t: 'Oral/Nazra'   },
             { d: '04 Dec', s: 'Study Leave',    t: 'OFF'          },
             { d: '05 Dec', s: 'Computer',       t: 'Written'      },
@@ -476,22 +482,70 @@
             }
         ];
 
+        // --- SUPABASE CLOUD SYNC ---
+        const SB_URL = 'https://peubdekbjrzbpnbupyju.supabase.co';
+        const SB_KEY = 'sb_publishable_yUsoLi0sVd_aTH2vM3_o7Q_3vZt7B4z';
+        const PROGRESS_ID = 'hamza_2026';
+        const db = window.supabase.createClient(SB_URL, SB_KEY);
+
+        function setSyncStatus(msg) {
+            const el = document.getElementById('sync-status');
+            if (el) el.lastChild.textContent = msg;
+        }
+
         // --- APP LOGIC ---
         window.app = {
             progress: {},
             totalTasks: 0,
 
-            init() {
+            async init() {
                 this.calculateTotal();
+                try {
+                    const saved = localStorage.getItem('hamza_progress');
+                    if (saved) this.progress = JSON.parse(saved);
+                } catch(e) {}
                 this.renderExams();
-                this.renderRoutine();
                 this.renderSyllabus();
                 this.renderPrintLayout();
                 this.updateStats();
+                this.loadFromSupabase();
             },
 
             calculateTotal() {
                 SYLLABUS.forEach(sub => sub.items.forEach(item => this.totalTasks += item.c.length));
+            },
+
+            goToPrevTab() {
+                const curr = document.querySelector('.tab-content.active').id.replace('tab-', '');
+                const idx = TAB_ORDER.indexOf(curr);
+                if (idx > 0) this.switchTab(TAB_ORDER[idx - 1]);
+            },
+
+            goToNextTab() {
+                const curr = document.querySelector('.tab-content.active').id.replace('tab-', '');
+                const idx = TAB_ORDER.indexOf(curr);
+                if (idx < TAB_ORDER.length - 1) this.switchTab(TAB_ORDER[idx + 1]);
+            },
+
+            goToSubject(subId) {
+                this.switchTab('syllabus');
+                setTimeout(() => {
+                    SYLLABUS.forEach(s => {
+                        const c = document.getElementById('content-' + s.id);
+                        const ch = document.getElementById('chev-' + s.id);
+                        if (c && s.id !== subId && c.classList.contains('open')) {
+                            c.classList.remove('open');
+                            ch.classList.remove('open');
+                        }
+                    });
+                    const content = document.getElementById('content-' + subId);
+                    const chevron = document.getElementById('chev-' + subId);
+                    if (content && !content.classList.contains('open')) {
+                        content.classList.add('open');
+                        chevron.classList.add('open');
+                    }
+                    if (content) content.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 60);
             },
 
             switchTab(tabId) {
@@ -504,6 +558,14 @@
 
                 const activeBtn = document.getElementById('nav-' + tabId);
                 activeBtn.className = 'nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl transition-all text-brand-600 bg-brand-50';
+
+                const idx = TAB_ORDER.indexOf(tabId);
+                const prevBtn = document.getElementById('nav-prev-btn');
+                const nextBtn = document.getElementById('nav-next-btn');
+                const titleEl = document.getElementById('nav-curr-title');
+                if (titleEl) titleEl.textContent = TAB_NAMES[tabId] || tabId;
+                if (prevBtn) prevBtn.style.visibility = idx > 0 ? 'visible' : 'hidden';
+                if (nextBtn) nextBtn.style.visibility = idx < TAB_ORDER.length - 1 ? 'visible' : 'hidden';
             },
 
             toggleAccordion(id) {
@@ -515,19 +577,51 @@
 
             toggleCheck(id) {
                 this.progress[id] = !this.progress[id];
+                try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e) {}
+                this.saveToSupabase();
                 this.updateStats();
 
                 const btn = document.getElementById('btn-' + id);
+                const subColor = btn.dataset.subcolor || 'bg-slate-900';
                 if (this.progress[id]) {
-                    btn.className = 'btn-press flex-1 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all bg-slate-900 border border-transparent text-white shadow-md shadow-slate-900/20';
-                    btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> ' + btn.dataset.lbl;
+                    btn.className = 'btn-press flex-1 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all border border-transparent text-white shadow-md ' + subColor;
+                    btn.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> ' + btn.dataset.lbl;
                 } else {
                     btn.className = 'btn-press flex-1 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all bg-white border border-slate-200 text-slate-500 hover:bg-slate-50 shadow-sm';
-                    btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg> ' + btn.dataset.lbl;
+                    btn.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg> ' + btn.dataset.lbl;
                 }
 
                 const pbox = document.getElementById('pbox-' + id);
                 if(pbox) pbox.innerHTML = this.progress[id] ? '<div class="pchk-fill"></div>' : '';
+            },
+
+            async loadFromSupabase() {
+                try {
+                    const { data, error } = await db
+                        .from('progress')
+                        .select('data')
+                        .eq('id', PROGRESS_ID)
+                        .maybeSingle();
+                    if (error) { setSyncStatus('Err: ' + error.message); return; }
+                    if (data && data.data) {
+                        this.progress = data.data;
+                        try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e) {}
+                        this.renderSyllabus();
+                        this.renderPrintLayout();
+                        this.updateStats();
+                    }
+                    setSyncStatus('☁ Synced');
+                } catch(e) { setSyncStatus('Err: ' + e.message); }
+            },
+
+            async saveToSupabase() {
+                try {
+                    setSyncStatus('☁ Saving…');
+                    const { error } = await db
+                        .from('progress')
+                        .upsert({ id: PROGRESS_ID, data: this.progress, updated_at: new Date().toISOString() });
+                    setSyncStatus(error ? 'Err: ' + error.message : '☁ Synced');
+                } catch(e) { setSyncStatus('Err: ' + e.message); }
             },
 
             updateStats() {
@@ -539,7 +633,7 @@
                 document.getElementById('ui-frac').innerText = comp + ' / ' + this.totalTasks + ' Tasks';
                 document.getElementById('ui-bar').style.width = pct + '%';
 
-                let homeProgressHTML = '';
+                let gridHTML = '';
                 SYLLABUS.forEach(sub => {
                     let sTot = 0, sComp = 0;
                     sub.items.forEach(item => {
@@ -555,19 +649,29 @@
                     if(pctEl) pctEl.innerText = sPct + '%';
                     if(barEl) barEl.style.width = sPct + '%';
 
-                    homeProgressHTML += `
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-[10px] font-black text-slate-700 w-24 truncate uppercase tracking-widest">${sub.title}</span>
-                            <div class="flex-grow h-2 bg-slate-100 rounded-full overflow-hidden shadow-inner">
-                                <div class="${sub.color} h-full transition-all duration-700 rounded-full" style="width: ${sPct}%"></div>
+                    gridHTML += `
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden cursor-pointer transition-transform active:scale-95"
+                             onclick="app.goToSubject('${sub.id}')">
+                            <div class="${sub.color} h-1.5"></div>
+                            <div class="p-4">
+                                <div class="${sub.bgLight} ${sub.textCol} w-10 h-10 rounded-xl flex items-center justify-center mb-3 shadow-sm shrink-0">
+                                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                </div>
+                                <div class="font-black text-slate-800 text-[14px] leading-tight">${sub.title}</div>
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wide mt-0.5 mb-3">${sub.items.length} topics</div>
+                                <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden shadow-inner mb-2">
+                                    <div class="${sub.color} h-full rounded-full transition-all duration-700" style="width: ${sPct}%"></div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[9px] font-bold text-slate-400">${sComp}/${sTot}</span>
+                                    <span class="text-[13px] font-black ${sPct === 100 ? 'text-emerald-500' : sub.textCol}">${sPct}%</span>
+                                </div>
                             </div>
-                            <span class="text-[10px] font-black ${sPct === 100 ? 'text-emerald-500' : 'text-slate-500'} w-8 text-right">${sPct}%</span>
-                        </div>
-                    `;
+                        </div>`;
                 });
 
-                const homeProgEl = document.getElementById('home-subject-progress');
-                if (homeProgEl) homeProgEl.innerHTML = homeProgressHTML;
+                const gridEl = document.getElementById('home-subject-grid');
+                if (gridEl) gridEl.innerHTML = gridHTML;
             },
 
             showToast(msg) {
@@ -586,15 +690,7 @@
                 for (let key in this.progress) { if (this.progress[key]) comp++; }
                 const pct = this.totalTasks === 0 ? 0 : Math.round((comp / this.totalTasks) * 100);
 
-                const lines = [
-                    `📚 ${STUDENT.name} — Revision Progress`,
-                    `🏫 ${STUDENT.school}`,
-                    `📅 Mid Term Exams: Dec 2026`,
-                    ``,
-                    `✅ Overall: ${pct}% (${comp}/${this.totalTasks} tasks done)`,
-                    ``
-                ];
-
+                const subjectLines = [];
                 SYLLABUS.forEach(sub => {
                     let sTot = 0, sComp = 0;
                     sub.items.forEach(item => item.c.forEach(col => {
@@ -602,12 +698,23 @@
                         if (this.progress[item.id + '-' + col]) sComp++;
                     }));
                     const sPct = sTot === 0 ? 0 : Math.round((sComp / sTot) * 100);
-                    const filled = Math.round(sPct / 10);
-                    const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
-                    lines.push(`${sub.title.padEnd(16)} ${sPct}%  ${bar}`);
+                    const dot = sPct === 100 ? '✅' : sPct >= 50 ? '🔶' : sPct > 0 ? '🔷' : '⬜';
+                    subjectLines.push(`${dot} ${sub.title}: ${sPct}% (${sComp}/${sTot})`);
                 });
 
-                const text = lines.join('\n');
+                const text = [
+                    `📚 ${STUDENT.name}`,
+                    `Revision Progress Report`,
+                    ``,
+                    `🏫 ${STUDENT.school}`,
+                    `📅 Mid Term Exams: Dec 2026`,
+                    ``,
+                    `Overall: ${pct}% complete — ${comp} of ${this.totalTasks} tasks done`,
+                    ``,
+                    `Subject Breakdown:`,
+                    ...subjectLines
+                ].join('\n');
+
                 if (navigator.share) {
                     navigator.share({ title: 'Hamza Revision Progress', text });
                 } else {
@@ -633,6 +740,8 @@
                 r.onload = (e) => {
                     try {
                         this.progress = JSON.parse(e.target.result);
+                        try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e2) {}
+                        this.saveToSupabase();
                         this.renderSyllabus();
                         this.renderPrintLayout();
                         this.updateStats();
@@ -647,9 +756,10 @@
                 const today = new Date();
                 today.setHours(0, 0, 0, 0);
                 const html = EXAMS.map(e => {
-                    const isOral = e.t.toLowerCase().includes('oral') || e.t.toLowerCase().includes('prac');
-                    const accentClass = isOral ? 'bg-violet-500' : 'bg-brand-500';
-                    const badgeClass = isOral ? 'bg-violet-50 text-violet-600 border-violet-100' : 'bg-brand-50 text-brand-600 border-brand-100';
+                    const isOff = e.t === 'OFF';
+                    const isOral = !isOff && (e.t.toLowerCase().includes('viva') || e.t.toLowerCase().includes('dict') || e.t.toLowerCase().includes('nazra'));
+                    const accentClass = isOff ? 'bg-emerald-400' : isOral ? 'bg-violet-500' : 'bg-brand-500';
+                    const badgeClass = isOff ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : isOral ? 'bg-violet-50 text-violet-600 border-violet-100' : 'bg-brand-50 text-brand-600 border-brand-100';
 
                     const [dayNum, monthStr] = e.d.split(' ');
                     const examDate = new Date(`${monthStr} ${dayNum} 2026`);
@@ -674,7 +784,7 @@
                             </div>
                             <div class="flex-grow min-w-0">
                                 <div class="flex items-center gap-1">
-                                    <h3 class="font-black text-slate-800 text-[14px] tracking-tight leading-tight">${e.s}</h3>
+                                    <h3 class="font-black ${isOff ? 'text-emerald-700' : 'text-slate-800'} text-[14px] tracking-tight leading-tight">${e.s}</h3>
                                     ${daysLabel}
                                 </div>
                                 <span class="inline-block mt-1.5 text-[9px] uppercase font-black tracking-widest px-2.5 py-1 rounded-lg border ${badgeClass}">${e.t}</span>
@@ -699,51 +809,72 @@
             },
 
             renderSyllabus() {
-                const html = SYLLABUS.map(sub => `
-                    <div class="bg-white rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 overflow-hidden mb-4">
-                        <button onclick="app.toggleAccordion('${sub.id}')" class="w-full p-5 flex items-center justify-between focus:outline-none hover:bg-slate-50/50 transition-colors">
-                            <div class="flex items-center gap-4 w-full">
-                                <div class="${sub.color} w-12 h-12 rounded-[16px] flex items-center justify-center text-white shadow-md shrink-0">
-                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                const html = SYLLABUS.map((sub, subIdx) => `
+                    <div class="rounded-[24px] shadow-[0_4px_24px_rgb(0,0,0,0.09)] overflow-hidden mb-4">
+
+                        <button onclick="app.toggleAccordion('${sub.id}')" class="w-full text-left focus:outline-none">
+                            <div class="${sub.color} px-5 pt-5 pb-4 relative overflow-hidden">
+                                <div class="absolute -right-5 -top-5 w-24 h-24 bg-white/10 rounded-full pointer-events-none"></div>
+                                <div class="absolute right-6 bottom-1 w-14 h-14 bg-white/10 rounded-full pointer-events-none"></div>
+                                <div class="flex items-start gap-3 relative z-10">
+                                    <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="font-black text-white text-[17px] leading-tight tracking-tight">${sub.title}</h3>
+                                        <div class="text-white/70 text-[10px] font-semibold mt-0.5 ${sub.rtl ? 'urdu-text text-right text-sm' : 'truncate'}" ${sub.rtl ? 'dir="rtl"' : ''}>${sub.sub}</div>
+                                    </div>
+                                    <div id="chev-${sub.id}" class="chevron shrink-0 mt-0.5 w-8 h-8 rounded-full bg-white/20 border border-white/20 flex items-center justify-center">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                                    </div>
                                 </div>
-                                <div class="text-left w-full pr-2">
-                                    <h3 class="font-black text-slate-800 text-[15px] leading-tight tracking-tight">${sub.title}</h3>
-                                    <div class="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-wider ${sub.rtl ? 'urdu-text text-right mt-2 text-xs' : ''}" ${sub.rtl ? 'dir="rtl"' : ''}>${sub.sub}</div>
-                                    <div class="flex items-center gap-2 mt-2 w-full">
-                                        <div class="w-full max-w-[120px] h-1.5 bg-slate-200/60 rounded-full overflow-hidden">
-                                            <div id="sub-bar-${sub.id}" class="${sub.color} h-full transition-all duration-500" style="width: 0%"></div>
-                                        </div>
-                                        <span id="sub-pct-${sub.id}" class="text-[10px] font-black text-slate-400">0%</span>
+                                <div class="mt-4 relative z-10">
+                                    <div class="flex justify-between items-center mb-1.5">
+                                        <span class="text-white/60 text-[8.5px] font-black uppercase tracking-widest">${sub.items.length} topics &nbsp;·&nbsp; ${sub.cols.map(c => c.l).join(' / ')}</span>
+                                        <span id="sub-pct-${sub.id}" class="text-white font-black text-[14px] leading-none">0%</span>
+                                    </div>
+                                    <div class="h-2 bg-white/20 rounded-full overflow-hidden">
+                                        <div id="sub-bar-${sub.id}" class="h-full bg-white/90 rounded-full transition-all duration-700" style="width: 0%"></div>
                                     </div>
                                 </div>
                             </div>
-                            <div id="chev-${sub.id}" class="chevron text-slate-400 bg-slate-50 p-1.5 rounded-full shrink-0"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
                         </button>
-                        <div id="content-${sub.id}" class="accordion-content bg-slate-50/50 border-t border-slate-100">
-                            <div class="px-5 pb-5 pt-2">
+
+                        <div id="content-${sub.id}" class="accordion-content bg-white">
+                            <div class="px-5 pb-5 pt-3">
                                 ${sub.items.map(item => `
-                                    <div class="py-4 border-b border-slate-200/80 last:border-0">
+                                    <div class="py-4 border-b border-slate-100 last:border-0">
                                         <div class="flex justify-between items-start mb-3 gap-3">
                                             <div class="text-[13px] font-bold text-slate-800 leading-snug tracking-tight ${sub.rtl ? 'urdu-text w-full' : ''}" ${sub.rtl ? 'dir="rtl"' : ''}>${item.t}</div>
                                             <span class="text-[9px] font-black uppercase tracking-widest ${sub.textCol} ${sub.bgLight} border border-white px-2.5 py-1 rounded-md shrink-0 shadow-sm mt-1">${item.i}</span>
                                         </div>
-                                        <div class="flex gap-2.5">
+                                        <div class="flex gap-2">
                                             ${sub.cols.map(c => {
                                                 if(!item.c.includes(c.id)) return '';
                                                 const key = item.id + '-' + c.id;
                                                 const checked = this.progress[key];
-                                                const cls = checked ? 'bg-slate-900 border-transparent text-white shadow-md shadow-slate-900/20' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50 shadow-sm';
+                                                const cls = checked ? sub.color + ' border-transparent text-white shadow-md' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50 shadow-sm';
                                                 const icon = checked
-                                                    ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>'
-                                                    : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>';
-                                                return '<button id="btn-' + key + '" data-lbl="' + c.l + '" onclick="app.toggleCheck(\'' + key + '\')" class="btn-press flex-1 py-2 rounded-xl border text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all ' + cls + '">' + icon + ' ' + c.l + '</button>';
+                                                    ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>'
+                                                    : '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>';
+                                                return '<button id="btn-' + key + '" data-lbl="' + c.l + '" data-subcolor="' + sub.color + '" onclick="app.toggleCheck(\'' + key + '\')" class="btn-press flex-1 py-2 rounded-xl border text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all ' + cls + '">' + icon + ' ' + c.l + '</button>';
                                             }).join('')}
                                         </div>
                                     </div>
                                 `).join('')}
-                                <div class="mt-3 p-3 bg-white rounded-xl text-[11px] text-slate-600 font-semibold flex items-start gap-2 border border-slate-200 shadow-sm">
-                                    <div class="mt-0.5 ${sub.textCol}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg></div>
-                                    <div class="leading-relaxed ${sub.rtl ? 'urdu-text flex-grow mt-1' : ''}" ${sub.rtl ? 'dir="rtl"' : ''}>${sub.note}</div>
+                                <div class="mt-4 p-3.5 ${sub.bgLight} rounded-xl text-[11px] font-semibold flex items-start gap-2 border border-white shadow-sm">
+                                    <div class="mt-0.5 ${sub.textCol} shrink-0"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg></div>
+                                    <div class="leading-relaxed ${sub.rtl ? 'urdu-text flex-grow mt-1 text-right' : 'text-slate-600'}" ${sub.rtl ? 'dir="rtl"' : ''}>${sub.note}</div>
+                                </div>
+                                <div class="flex items-center gap-2 mt-4 pt-3 border-t border-slate-100">
+                                    ${ subIdx > 0
+                                        ? '<button onclick="app.goToSubject(\'' + SYLLABUS[subIdx-1].id + '\')" class="btn-press flex-1 flex items-center gap-1.5 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[10px] font-black text-slate-500 uppercase tracking-wide"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg> ' + SYLLABUS[subIdx-1].title + '</button>'
+                                        : '<div class="flex-1"></div>'
+                                    }
+                                    ${ subIdx < SYLLABUS.length - 1
+                                        ? '<button onclick="app.goToSubject(\'' + SYLLABUS[subIdx+1].id + '\')" class="btn-press flex-1 flex items-center justify-end gap-1.5 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[10px] font-black text-slate-500 uppercase tracking-wide">' + SYLLABUS[subIdx+1].title + ' <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>'
+                                        : '<div class="flex-1"></div>'
+                                    }
                                 </div>
                             </div>
                         </div>
@@ -752,87 +883,97 @@
                 document.getElementById('syllabus-list').innerHTML = html;
             },
 
-            // --- STRICT PRINT GENERATION ---
+            // --- PROGRESS REPORT PRINT ---
             renderPrintLayout() {
-                const p1 = `
-                <div class="a5-page">
-                    <div class="text-center mb-3 border-b-2 border-black pb-2">
-                        <h1 class="text-[14px] font-black uppercase tracking-widest text-black m-0">${STUDENT.school}</h1>
-                        <p class="text-[8.5px] font-bold uppercase tracking-widest mt-0.5 text-black m-0">Mid Term Examination 2026-27 • ${STUDENT.year}</p>
+                let totalComp = 0;
+                for (let key in this.progress) { if (this.progress[key]) totalComp++; }
+                const totalPct = this.totalTasks === 0 ? 0 : Math.round((totalComp / this.totalTasks) * 100);
+
+                const colorMap = {
+                    'bg-blue-500':'#3b82f6','bg-rose-500':'#f43f5e',
+                    'bg-emerald-500':'#10b981','bg-amber-500':'#f59e0b',
+                    'bg-teal-500':'#14b8a6','bg-indigo-500':'#6366f1','bg-violet-500':'#8b5cf6'
+                };
+
+                const subjects = SYLLABUS.map(sub => {
+                    let tot = 0, comp = 0;
+                    sub.items.forEach(item => item.c.forEach(col => {
+                        tot++;
+                        if (this.progress[item.id + '-' + col]) comp++;
+                    }));
+                    return { title: sub.title, pct: tot ? Math.round(comp/tot*100) : 0,
+                             color: colorMap[sub.color] || '#3b82f6', comp, tot };
+                });
+
+                const circ = 251.3;
+                const dash = ((totalPct / 100) * circ).toFixed(1);
+                const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+
+                const page = `
+                <div class="a5-page" style="font-family:'Plus Jakarta Sans',sans-serif;">
+
+                    <!-- HEADER -->
+                    <div style="text-align:center;padding-bottom:7px;border-bottom:2px solid #0f172a;margin-bottom:9px;">
+                        <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#0f172a;">${STUDENT.school}</div>
+                        <div style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#64748b;margin-top:2px;">Mid Term Examination ${STUDENT.year} &nbsp;•&nbsp; Revision Progress Report</div>
                     </div>
-                    <div class="border-2 border-black p-2.5 mb-3 flex justify-between items-center rounded-sm">
+
+                    <!-- STUDENT CARD -->
+                    <div style="border:1.5px solid #0f172a;border-radius:6px;padding:7px 10px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;">
                         <div>
-                            <p class="text-[7.5px] uppercase font-black tracking-widest mb-0.5 text-gray-600">Student Profile</p>
-                            <h2 class="text-xs font-black uppercase m-0">${STUDENT.name}</h2><p class="text-[8.5px] font-bold m-0">s/o ${STUDENT.father}</p>
+                            <div style="font-size:6px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:2px;">Student</div>
+                            <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#0f172a;">${STUDENT.name}</div>
+                            <div style="font-size:7.5px;font-weight:600;color:#475569;margin-top:1px;">s/o ${STUDENT.father}</div>
                         </div>
-                        <div class="text-right border-l-2 border-black pl-3">
-                            <p class="text-[10px] font-black uppercase m-0">Grade ${STUDENT.grade}</p><p class="text-[8.5px] font-bold mt-0.5 m-0">ID: ${STUDENT.id}</p>
+                        <div style="text-align:right;border-left:1.5px solid #e2e8f0;padding-left:10px;">
+                            <div style="font-size:8.5px;font-weight:900;text-transform:uppercase;color:#0f172a;">Grade ${STUDENT.grade}</div>
+                            <div style="font-size:7.5px;font-weight:700;color:#475569;margin-top:2px;">ID: ${STUDENT.id}</div>
                         </div>
                     </div>
-                    <div class="phead mt-1">1. Oral Exams (Normal School Timings)</div>
-                    <table class="ptable mt-1">
-                        <thead><tr><th style="width:22%">Date</th><th style="width:25%">Subject</th><th>Syllabus / Focus</th></tr></thead>
-                        <tbody>
-                            ${EXAMS.slice(0,3).map(e => `<tr><td class="font-bold">${e.d}</td><td class="uppercase font-bold">${e.s}</td><td class="font-medium">${e.t}</td></tr>`).join('')}
-                            <tr class="no-b"><td class="font-bold pt-1.5 border-t border-black">04 Dec</td><td colspan="2" class="font-bold pt-1.5 border-t border-black">STUDY LEAVE (OFF) — Prep for Written Exams</td></tr>
-                        </tbody>
-                    </table>
-                    <div class="phead mt-3">2. Written Exams (07:55 AM - 11:30 AM)</div>
-                    <table class="ptable mt-1 border-b-2 border-black">
-                        <thead><tr><th style="width:22%">Date</th><th style="width:40%">Subject</th><th>Exam Type</th></tr></thead>
-                        <tbody>
-                            ${EXAMS.filter(e=>e.t!=='OFF').slice(3).map((e,i,arr) => `<tr class="${i===arr.length-1?'no-b':''}"><td>${e.d}</td><td class="uppercase font-black tracking-wider">${e.s}</td><td class="font-medium">Written</td></tr>`).join('')}
-                        </tbody>
-                    </table>
-                    <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 1 / 4</span></div>
+
+                    <!-- OVERALL PROGRESS -->
+                    <div style="display:flex;align-items:center;gap:14px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:10px 14px;margin-bottom:12px;">
+                        <div style="flex-shrink:0;position:relative;width:76px;height:76px;">
+                            <svg viewBox="0 0 100 100" width="76" height="76" style="transform:rotate(-90deg);">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="13"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#3b82f6" stroke-width="13"
+                                    stroke-dasharray="${dash} ${circ}" stroke-linecap="round"
+                                    style="-webkit-print-color-adjust:exact;print-color-adjust:exact;"/>
+                            </svg>
+                            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+                                <span style="font-size:17px;font-weight:900;color:#0f172a;line-height:1;">${totalPct}%</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="font-size:6.5px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:#94a3b8;margin-bottom:3px;">Overall Revision</div>
+                            <div style="font-size:20px;font-weight:900;color:#0f172a;line-height:1.1;">Complete</div>
+                            <div style="font-size:8px;font-weight:700;color:#64748b;margin-top:4px;">${totalComp} of ${this.totalTasks} tasks done</div>
+                        </div>
+                    </div>
+
+                    <!-- SUBJECT BARS -->
+                    <div>
+                        <div style="font-size:6.5px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:#94a3b8;margin-bottom:7px;padding-bottom:4px;border-bottom:1px solid #e2e8f0;">Subject Breakdown</div>
+                        <div style="display:flex;flex-direction:column;gap:7px;">
+                            ${subjects.map(s => `
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <div style="width:72px;flex-shrink:0;font-size:7.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.title}</div>
+                                <div style="flex-grow:1;height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden;">
+                                    <div style="height:100%;width:${s.pct}%;background:${s.color};border-radius:99px;-webkit-print-color-adjust:exact;print-color-adjust:exact;"></div>
+                                </div>
+                                <div style="width:30px;text-align:right;flex-shrink:0;font-size:8px;font-weight:900;color:${s.pct===100?'#10b981':'#475569'};">${s.pct}%</div>
+                                <div style="width:32px;text-align:right;flex-shrink:0;font-size:6.5px;font-weight:600;color:#94a3b8;">${s.comp}/${s.tot}</div>
+                            </div>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pfoot">
+                        <span>${STUDENT.name} — ID: ${STUDENT.id}</span>
+                        <span>Generated: ${today}</span>
+                    </div>
                 </div>`;
 
-                const generateTable = (sub) => `
-                    <div class="mb-2">
-                        <h3 class="font-black text-[9px] uppercase border-b-2 border-black mb-1 pb-0.5 flex justify-between items-end">
-                            <span>${sub.title}</span>
-                            ${sub.rtl ? `<span dir="rtl" style="font-family: 'Noto Nastaliq Urdu', serif; font-weight: normal; font-size: 8px;">${sub.sub}</span>` : ''}
-                        </h3>
-                        <table class="ptable">
-                            <thead><tr><th>Topic / Chapter</th><th style="width:30%">Info/Pages</th>${sub.cols.map(c=>`<th style="width:8%;text-align:center">${c.l}</th>`).join('')}</tr></thead>
-                            <tbody>
-                                ${sub.items.map((it, idx) => `<tr class="${idx===sub.items.length-1?'no-b':''}">
-                                    <td class="font-bold">
-                                        ${sub.rtl ? `<div dir="rtl" style="font-family: 'Noto Nastaliq Urdu', serif; font-size: 9px; line-height: 1.6; text-align: right; padding-right: 2px;">${it.t}</div>` : `${it.t}`}
-                                    </td>
-                                    <td class="font-medium">${it.i}</td>
-                                    ${sub.cols.map(c => {
-                                        const key = it.id + '-' + c.id;
-                                        const chk = this.progress[key] ? '<div class="pchk-fill"></div>' : '';
-                                        return `<td style="text-align:center">${it.c.includes(c.id) ? `<div id="pbox-${key}" class="pchk">${chk}</div>` : '<span class="text-gray-400 font-bold">-</span>'}</td>`;
-                                    }).join('')}
-                                </tr>`).join('')}
-                            </tbody>
-                        </table>
-                        <div class="text-[7px] font-bold mt-1 text-gray-700 bg-gray-100 p-1 border border-gray-300 rounded-sm italic ${sub.rtl ? 'text-right' : ''}" ${sub.rtl ? 'dir="rtl" style="font-family: \'Noto Nastaliq Urdu\', serif; font-size: 8px; line-height: 1.5;"' : ''}>
-                            ${sub.rtl ? '' : 'Note: '}${sub.note}
-                        </div>
-                    </div>`;
-
-                const p2 = `<div class="a5-page"><div class="phead">3. Master Syllabus Tracker</div><p class="text-[7.5px] font-bold mb-2.5 italic">Note: Tick the box once fully practiced.</p>
-                    ${generateTable(SYLLABUS[0])}<div class="h-2"></div>${generateTable(SYLLABUS[1])}
-                    <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 2 / 4</span></div></div>`;
-
-                const p3 = `<div class="a5-page">${generateTable(SYLLABUS[2])}<div class="h-2"></div>${generateTable(SYLLABUS[3])}<div class="h-2"></div>${generateTable(SYLLABUS[4])}
-                    <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 3 / 4</span></div></div>`;
-
-                const p4 = `<div class="a5-page">${generateTable(SYLLABUS[5])}<div class="h-2"></div>${generateTable(SYLLABUS[6])}
-                    <div class="mt-4"><div class="phead">4. Routine & Rules</div>
-                    <div class="border-2 border-black p-2 mt-1 rounded-sm">
-                    <ul class="text-[8px] font-bold space-y-1 m-0 pl-0 list-none leading-tight">
-                        ${ROUTINE.map(r=>`<li><span class="w-16 inline-block font-black">${r.t}:</span> ${r.d}</li>`).join('')}
-                    </ul></div>
-                    <ul class="list-disc pl-3.5 mt-2.5 text-[8px] font-bold space-y-0.5 leading-tight">
-                        <li><span class="font-black">TIMINGS:</span> Oral (1-3 Dec): Normal. Written (5 Dec+): 7:55 AM – 11:30 AM.</li><li><span class="font-black">LATE-COMERS:</span> Will receive ZERO extra time.</li><li><span class="font-black">STATIONERY:</span> No exchange allowed.</li><li><span class="font-black">UNFAIR MEANS:</span> Student will be debarred.</li><li><span class="font-black">CLEARANCE:</span> Fee dues up to Nov 2026 must be cleared.</li><li><span class="font-black">ABSENCE:</span> No re-examination taken.</li>
-                    </ul></div>
-                    <div class="pfoot"><span>${STUDENT.name} (${STUDENT.id})</span><span>Page 4 / 4</span></div></div>`;
-
-                document.getElementById('print-container').innerHTML = p1 + p2 + p3 + p4;
+                document.getElementById('print-container').innerHTML = page;
             }
         };
 
