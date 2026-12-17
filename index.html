@@ -504,6 +504,7 @@
                     const saved = localStorage.getItem('hamza_progress');
                     if (saved) this.progress = JSON.parse(saved);
                 } catch(e) {}
+                this.pruneProgress();
                 this.renderExams();
                 this.renderSyllabus();
                 this.renderPrintLayout();
@@ -512,7 +513,24 @@
             },
 
             calculateTotal() {
-                SYLLABUS.forEach(sub => sub.items.forEach(item => this.totalTasks += item.c.length));
+                this.validKeys = new Set();
+                SYLLABUS.forEach(sub => sub.items.forEach(item => item.c.forEach(col => this.validKeys.add(item.id + '-' + col))));
+                this.totalTasks = this.validKeys.size;
+            },
+
+            // Drops ticks for syllabus items that no longer exist (e.g. from a previous term).
+            pruneProgress() {
+                let removed = false;
+                for (const key in this.progress) {
+                    if (!this.validKeys.has(key)) { delete this.progress[key]; removed = true; }
+                }
+                return removed;
+            },
+
+            countDone() {
+                let comp = 0;
+                for (const key in this.progress) { if (this.progress[key] && this.validKeys.has(key)) comp++; }
+                return comp;
             },
 
             goToPrevTab() {
@@ -605,6 +623,7 @@
                     if (error) { setSyncStatus('Err: ' + error.message); return; }
                     if (data && data.data) {
                         this.progress = data.data;
+                        if (this.pruneProgress()) this.saveToSupabase();
                         try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e) {}
                         this.renderSyllabus();
                         this.renderPrintLayout();
@@ -625,8 +644,7 @@
             },
 
             updateStats() {
-                let comp = 0;
-                for (let key in this.progress) { if (this.progress[key]) comp++; }
+                const comp = this.countDone();
                 const pct = this.totalTasks === 0 ? 0 : Math.round((comp / this.totalTasks) * 100);
 
                 document.getElementById('ui-pct').innerText = pct + '%';
@@ -686,8 +704,7 @@
             },
 
             shareProgress() {
-                let comp = 0;
-                for (let key in this.progress) { if (this.progress[key]) comp++; }
+                const comp = this.countDone();
                 const pct = this.totalTasks === 0 ? 0 : Math.round((comp / this.totalTasks) * 100);
 
                 const subjectLines = [];
@@ -740,6 +757,7 @@
                 r.onload = (e) => {
                     try {
                         this.progress = JSON.parse(e.target.result);
+                        this.pruneProgress();
                         try { localStorage.setItem('hamza_progress', JSON.stringify(this.progress)); } catch(e2) {}
                         this.saveToSupabase();
                         this.renderSyllabus();
@@ -885,8 +903,7 @@
 
             // --- PROGRESS REPORT PRINT ---
             renderPrintLayout() {
-                let totalComp = 0;
-                for (let key in this.progress) { if (this.progress[key]) totalComp++; }
+                const totalComp = this.countDone();
                 const totalPct = this.totalTasks === 0 ? 0 : Math.round((totalComp / this.totalTasks) * 100);
 
                 const colorMap = {
